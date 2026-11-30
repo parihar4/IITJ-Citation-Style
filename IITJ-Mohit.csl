@@ -1,5 +1,6 @@
+
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text">
+<style xmlns="http://purl.org/net/xbiblio/csl"
        version="1.0"
        class="in-text"
        default-locale="en-GB">
@@ -8,47 +9,44 @@
     <title>IIT Jodhpur Institutional Reference Style</title>
     <title-short>IITJ</title-short>
     <id>http://www.zotero.org/styles/iit-jodhpur-institutional</id>
-    <link href="http://www.zotero.org/styles/iit-jodhpur-institutional"
-          rel="self"/>
+    <link href="http://www.zotero.org/styles/iit-jodhpur-institutional" rel="self"/>
     <category citation-format="author-date"/>
-    <summary>Institutional thesis referencing style based on supplied university guidelines.</summary>
+    <summary>IIT Jodhpur institutional thesis referencing style.</summary>
     <updated>2026-11-30T00:00:00+00:00</updated>
-    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">
-      Creative Commons Attribution-ShareAlike 3.0 License
-    </rights>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
 
-  <!-- AUTHOR NAMES: FULL BIBLIOGRAPHY -->
+  <!-- FULL AUTHOR NAMES -->
 
   <macro name="author">
-    <names variable="author">
+    <names variable="author"
+           delimiter=", "
+           and="text"
+           delimiter-precedes-last="always">
       <name name-as-sort-order="all"
             sort-separator=","
-            initialize="true"
-            initialize-with="."
-            delimiter=", "
-            and="text"
-            delimiter-precedes-last="never"/>
+            initialize-with="."/>
       <substitute>
         <names variable="editor">
           <name name-as-sort-order="all"
                 sort-separator=","
-                initialize="true"
-                initialize-with="."
-                delimiter=", "
-                and="text"/>
+                initialize-with="."/>
         </names>
         <text variable="title"/>
       </substitute>
     </names>
   </macro>
 
-  <!-- SHORT AUTHOR: IN-TEXT CITATIONS -->
+  <!-- SHORT AUTHOR NAMES FOR CITATIONS -->
 
   <macro name="author-short">
-    <names variable="author" et-al-min="3" et-al-use-first="1">
-      <name form="short" and="text"/>
-      <et-al term="et-al"/>
+    <names variable="author"
+           et-al-min="3"
+           et-al-use-first="1"
+           delimiter=", "
+           and="text"
+           delimiter-precedes-last="never">
+      <name form="short"/>
       <substitute>
         <names variable="editor"/>
         <text variable="title" form="short"/>
@@ -56,7 +54,7 @@
     </names>
   </macro>
 
-  <!-- PUBLICATION YEAR -->
+  <!-- YEAR -->
 
   <macro name="year">
     <choose>
@@ -83,15 +81,6 @@
     <text variable="title" quotes="true"/>
   </macro>
 
-  <!-- MONTH AND YEAR -->
-
-  <macro name="month-year">
-    <date variable="issued">
-      <date-part name="month" form="long"/>
-      <date-part name="year" prefix=" "/>
-    </date>
-  </macro>
-
   <!-- JOURNAL ARTICLE -->
 
   <macro name="journal">
@@ -101,16 +90,10 @@
       <text variable="issue" prefix="No. "/>
       <text variable="page" prefix="pp."/>
     </group>
-    <text macro="month-year" prefix=", "/>
-  </macro>
-
-  <!-- BOOK -->
-
-  <macro name="book">
-    <text variable="title"/>
-    <text macro="edition" prefix=", "/>
-    <text variable="publisher" prefix=", "/>
-    <text variable="publisher-place" prefix=", "/>
+    <date variable="issued" prefix=", ">
+      <date-part name="month" form="long"/>
+      <date-part name="year" prefix=" "/>
+    </date>
   </macro>
 
   <!-- EDITION -->
@@ -127,6 +110,15 @@
         <text variable="edition"/>
       </else>
     </choose>
+  </macro>
+
+  <!-- BOOK -->
+
+  <macro name="book">
+    <text variable="title"/>
+    <text macro="edition" prefix=", "/>
+    <text variable="publisher" prefix=", "/>
+    <text variable="publisher-place" prefix=", "/>
   </macro>
 
   <!-- CONFERENCE PAPER -->
@@ -148,24 +140,21 @@
 
   <macro name="chapter">
     <text variable="container-title" prefix=", "/>
-    <names variable="editor" prefix=", Edited by ">
+    <names variable="editor" prefix=", Edited by "
+           delimiter=", " and="text">
       <name name-as-sort-order="all"
             sort-separator=","
-            initialize="true"
-            initialize-with="."
-            delimiter=", "
-            and="text"/>
+            initialize-with="."/>
     </names>
-    <text variable="edition" prefix=", "/>
+    <text macro="edition" prefix=", "/>
     <text variable="page" prefix=", pp."/>
     <text variable="publisher" prefix=", "/>
     <text variable="publisher-place" prefix=", "/>
   </macro>
 
-  <!-- TECHNICAL REPORT AND STANDARDS -->
+  <!-- REPORTS AND STANDARDS -->
 
   <macro name="report">
-    <text variable="number" prefix=", Report No. "/>
     <text variable="publisher" prefix=", "/>
     <text variable="publisher-place" prefix=", "/>
   </macro>
@@ -181,7 +170,7 @@
     </date>
   </macro>
 
-  <!-- IN-TEXT CITATION -->
+  <!-- IN-TEXT CITATIONS -->
 
   <citation et-al-min="3"
             et-al-use-first="1"
@@ -210,94 +199,74 @@
     </sort>
 
     <layout>
-
       <group>
-
-        <!-- AUTHOR AND YEAR -->
 
         <text macro="author" suffix=","/>
         <text macro="year-bib" suffix=","/>
 
-        <!-- JOURNAL ARTICLES -->
-
         <choose>
+
+          <!-- JOURNAL ARTICLES -->
 
           <if type="article-journal article-magazine article-newspaper"
               match="any">
-
             <text macro="title" prefix=" "/>
             <text macro="journal" prefix=", "/>
-
           </if>
 
           <!-- BOOKS -->
 
           <else-if type="book" match="any">
-
             <text macro="book" prefix=" "/>
-
           </else-if>
 
           <!-- BOOK CHAPTERS -->
 
           <else-if type="chapter" match="any">
-
             <text macro="title" prefix=" "/>
             <text macro="chapter"/>
-
           </else-if>
 
           <!-- CONFERENCE PAPERS -->
 
           <else-if type="paper-conference" match="any">
-
             <text macro="title" prefix=" "/>
             <text macro="conference"/>
-
           </else-if>
 
           <!-- REPORTS AND STANDARDS -->
 
           <else-if type="report" match="any">
-
             <text variable="title" prefix=" "/>
             <text macro="report"/>
-
           </else-if>
 
           <!-- THESES -->
 
           <else-if type="thesis" match="any">
-
             <text variable="title" prefix=" "/>
             <text variable="publisher" prefix=", "/>
             <text variable="publisher-place" prefix=", "/>
-
           </else-if>
 
           <!-- WEBSITES -->
 
           <else-if type="webpage" match="any">
-
             <text variable="title" prefix=" "/>
             <text macro="website" prefix=", "/>
-
           </else-if>
 
           <!-- OTHER REFERENCES -->
 
           <else>
-
             <text macro="title" prefix=" "/>
             <text variable="publisher" prefix=", "/>
             <text variable="publisher-place" prefix=", "/>
-
           </else>
 
         </choose>
 
       </group>
-
     </layout>
   </bibliography>
 
